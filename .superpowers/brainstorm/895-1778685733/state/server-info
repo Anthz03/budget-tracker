@@ -1,0 +1,9 @@
+{
+    "type":"server-started",
+    "port":60795,
+    "host":"127.0.0.1",
+    "url_host":"localhost",
+    "url":"http://localhost:60795",
+    "screen_dir":"C:\\Users\\honey\\OneDrive\\Desktop\\Budget-Tracker\\.superpowers\\brainstorm\\895-1778685733\\content",
+    "state_dir":"C:\\Users\\honey\\OneDrive\\Desktop\\Budget-Tracker\\.superpowers\\brainstorm\\895-1778685733\\state"
+}
