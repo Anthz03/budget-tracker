@@ -1,14 +1,14 @@
 # Features
 
-Living progress tracker for the Budget Tracker app. Updated as features ship.
+Living progress tracker for the Budget Tracker app.
 
 ## Planned
 
-- [ ] Mobile-responsive layout
+_(none)_
 
 ## In Progress
 
-_(none yet)_
+_(none)_
 
 ## Completed
 
@@ -24,3 +24,4 @@ _(none yet)_
 - [x] Recurring expenses with mark-paid flow — 2026-05-14
 - [x] Dashboard KPIs and charts (donut, bars, trend) — 2026-05-14
 - [x] Settings: JSON export / import / reset — 2026-05-14
+- [x] Mobile-responsive layout — 2026-05-14
