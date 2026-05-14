@@ -4,7 +4,6 @@ Living progress tracker for the Budget Tracker app. Updated as features ship.
 
 ## Planned
 
-- [ ] Settings: JSON export / import / reset
 - [ ] Mobile-responsive layout
 
 ## In Progress
@@ -24,3 +23,4 @@ _(none yet)_
 - [x] Savings goals with target amount, deadline, contribute action — 2026-05-14
 - [x] Recurring expenses with mark-paid flow — 2026-05-14
 - [x] Dashboard KPIs and charts (donut, bars, trend) — 2026-05-14
+- [x] Settings: JSON export / import / reset — 2026-05-14
