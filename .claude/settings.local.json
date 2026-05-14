@@ -12,7 +12,8 @@
       "Bash(npm run *)",
       "Bash(git remote *)",
       "Bash(git push *)",
-      "Bash(powershell *)"
+      "Bash(powershell *)",
+      "Bash(npm list *)"
     ]
   }
 }
