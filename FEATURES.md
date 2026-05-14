@@ -4,7 +4,6 @@ Living progress tracker for the Budget Tracker app. Updated as features ship.
 
 ## Planned
 
-- [ ] Savings goals with target amount, deadline, contribute action
 - [ ] Recurring expenses with mark-paid flow
 - [ ] Dashboard KPIs and charts (donut, bars, trend)
 - [ ] Settings: JSON export / import / reset
@@ -24,3 +23,4 @@ _(none yet)_
 - [x] Transactions: add / edit / delete with date, category, amount, note — 2026-05-14
 - [x] Transaction filters (date range, category, type, search) persisted in URL — 2026-05-14
 - [x] Per-category monthly budgets with progress bars — 2026-05-14
+- [x] Savings goals with target amount, deadline, contribute action — 2026-05-14
