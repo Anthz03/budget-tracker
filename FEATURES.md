@@ -4,8 +4,6 @@ Living progress tracker for the Budget Tracker app. Updated as features ship.
 
 ## Planned
 
-- [ ] Transactions: add / edit / delete with date, category, amount, note
-- [ ] Transaction filters (date range, category, type, search) persisted in URL
 - [ ] Per-category monthly budgets with progress bars
 - [ ] Savings goals with target amount, deadline, contribute action
 - [ ] Recurring expenses with mark-paid flow
@@ -24,3 +22,5 @@ _(none yet)_
 - [x] UI primitives (GlassCard, Button, Input, Select, Modal, Toggle, ProgressBar, ProgressRing, Badge, EmptyState) — 2026-05-14
 - [x] App shell with sidebar / bottom tabs + topbar + routing — 2026-05-14
 - [x] Dark / light mode toggle — 2026-05-14
+- [x] Transactions: add / edit / delete with date, category, amount, note — 2026-05-14
+- [x] Transaction filters (date range, category, type, search) persisted in URL — 2026-05-14
