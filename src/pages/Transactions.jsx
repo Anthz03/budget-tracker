@@ -7,6 +7,7 @@ import Modal from '../components/ui/Modal';
 import Filters from '../components/transactions/Filters';
 import TransactionForm from '../components/transactions/TransactionForm';
 import TransactionList from '../components/transactions/TransactionList';
+import TransferModal from '../components/cards/TransferModal';
 import { useFilteredTransactions } from '../hooks/useFilteredTransactions';
 import { useBudget } from '../context/BudgetContext';
 
@@ -16,6 +17,7 @@ export default function Transactions() {
   const [addOpen, setAddOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [confirmDel, setConfirmDel] = useState(null);
+  const [transferOpen, setTransferOpen] = useState(false);
 
   const items = useFilteredTransactions({
     from: params.get('from') || '',
@@ -53,7 +55,11 @@ export default function Transactions() {
       </div>
 
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add transaction">
-        <TransactionForm onSubmit={add} onCancel={() => setAddOpen(false)} />
+        <TransactionForm
+          onSubmit={add}
+          onCancel={() => setAddOpen(false)}
+          onTransferMode={() => { setAddOpen(false); setTransferOpen(true); }}
+        />
       </Modal>
 
       <Modal open={!!editing} onClose={() => setEditing(null)} title="Edit transaction">
@@ -73,6 +79,7 @@ export default function Transactions() {
       >
         <p className="text-sm text-slate-600 dark:text-slate-300">This action cannot be undone.</p>
       </Modal>
+      <TransferModal open={transferOpen} onClose={() => setTransferOpen(false)} />
     </>
   );
 }

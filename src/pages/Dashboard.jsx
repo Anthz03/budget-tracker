@@ -10,6 +10,8 @@ import MonthSwitcher from '../components/nav/MonthSwitcher';
 import SpendingDonut from '../components/charts/SpendingDonut';
 import IncomeExpenseBar from '../components/charts/IncomeExpenseBar';
 import TransactionForm from '../components/transactions/TransactionForm';
+import TransferModal from '../components/cards/TransferModal';
+import AccountSummary from '../components/cards/AccountSummary';
 import { useBudget } from '../context/BudgetContext';
 import { useMonthlySummary, useLastSixMonths } from '../hooks/useMonthlySummary';
 import { formatPHP, monthKey } from '../lib/format';
@@ -18,6 +20,7 @@ export default function Dashboard() {
   const { state, dispatch } = useBudget();
   const [month, setMonth] = useState(monthKey(new Date().toISOString()));
   const [addOpen, setAddOpen] = useState(false);
+  const [transferOpen, setTransferOpen] = useState(false);
   const summary = useMonthlySummary(month);
   const sixMonths = useLastSixMonths();
 
@@ -59,6 +62,7 @@ export default function Dashboard() {
         }
       />
       <div className="px-4 md:px-6 pb-8 space-y-4">
+        <AccountSummary />
         {/* KPI cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Kpi icon={Wallet}        tone="brand"   label="Balance"      value={formatPHP(summary.balance)} />
@@ -158,8 +162,13 @@ export default function Dashboard() {
       </div>
 
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add transaction">
-        <TransactionForm onSubmit={addTx} onCancel={() => setAddOpen(false)} />
+        <TransactionForm
+          onSubmit={addTx}
+          onCancel={() => setAddOpen(false)}
+          onTransferMode={() => { setAddOpen(false); setTransferOpen(true); }}
+        />
       </Modal>
+      <TransferModal open={transferOpen} onClose={() => setTransferOpen(false)} />
     </>
   );
 }
