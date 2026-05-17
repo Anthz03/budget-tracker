@@ -36,5 +36,6 @@ function migrate(state) {
   state.goals        = state.goals        || [];
   state.recurring    = state.recurring    || [];
   state.settings     = state.settings     || { theme: 'light' };
+  state.accounts = state.accounts || [];
   return state;
 }
