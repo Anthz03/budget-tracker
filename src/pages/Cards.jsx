@@ -47,7 +47,7 @@ export default function Cards() {
           />
         ) : (
           <>
-            <div className="flex gap-4 overflow-x-auto pb-2 -mx-1 px-1 snap-x snap-mandatory">
+            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 py-6 -my-6">
               {accounts.map(a => (
                 <div key={a.id} className="snap-start">
                   <CardItem account={a} balance={balanceFor(a.id)} />
