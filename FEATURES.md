@@ -2,9 +2,12 @@
 
 Living progress tracker for the Budget Tracker app.
 
-## Planned
+## Planned Features
 
-_(none)_
+- [ ] Payment Methods / Cards Management
+- [ ] Transfer Between Accounts
+- [ ] Transaction Source Selection
+- [ ] Account Balance Dashboard
 
 ## In Progress
 
