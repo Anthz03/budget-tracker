@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Input from '../ui/Input';
 import Select from '../ui/Select';
 import Button from '../ui/Button';
@@ -16,13 +16,17 @@ export default function TransactionForm({ initial, onSubmit, onCancel, onTransfe
   const [accountId,  setAccountId]  = useState(initial?.accountId || '');
   const [errors,     setErrors]     = useState({});
 
-  const categories = state.categories.filter(c => c.type === type);
+  const categories = useMemo(
+    () => state.categories.filter(c => c.type === type),
+    [state.categories, type]
+  );
 
   useEffect(() => {
     if (!categories.find(c => c.id === categoryId)) {
       setCategoryId(categories[0]?.id || '');
     }
-  }, [type, categories, categoryId]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [type, categories]);
 
   function submit(e) {
     e.preventDefault();
@@ -64,7 +68,7 @@ export default function TransactionForm({ initial, onSubmit, onCancel, onTransfe
         label="Amount (₱)"
         type="number"
         step="0.01"
-        min="0"
+        min="0.01"
         value={amount}
         onChange={e => setAmount(e.target.value)}
         error={errors.amount}

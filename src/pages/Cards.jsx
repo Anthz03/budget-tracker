@@ -83,12 +83,14 @@ export default function Cards() {
                         <div className="flex items-center gap-2 shrink-0">
                           <span className="text-sm font-semibold">{formatPHP(bal)}</span>
                           <button
+                            aria-label={`Edit ${a.name}`}
                             onClick={() => setEditTarget(a)}
                             className="p-1.5 rounded-lg hover:bg-brand-50 dark:hover:bg-slate-800 text-slate-400 hover:text-brand-600"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
                           <button
+                            aria-label={`Delete ${a.name}`}
                             onClick={() => setDeleteId(a.id)}
                             className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 text-slate-400 hover:text-rose-500"
                           >
@@ -125,14 +127,20 @@ export default function Cards() {
         )}
       </Modal>
 
-      <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Delete Account?">
-        <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
+      <Modal
+        open={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        title="Delete Account?"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setDeleteId(null)}>Cancel</Button>
+            <Button variant="danger" onClick={confirmDelete}>Delete</Button>
+          </>
+        }
+      >
+        <p className="text-sm text-slate-600 dark:text-slate-300">
           This account will be removed. Linked transactions remain but will lose their source reference.
         </p>
-        <div className="flex justify-end gap-2">
-          <Button variant="ghost" onClick={() => setDeleteId(null)}>Cancel</Button>
-          <Button variant="danger" onClick={confirmDelete}>Delete</Button>
-        </div>
       </Modal>
     </>
   );

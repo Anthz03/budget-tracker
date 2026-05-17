@@ -1,7 +1,19 @@
-import * as Icons from 'lucide-react';
 import { motion } from 'framer-motion';
-import { MoreVertical, Pencil, Trash2, ArrowLeftRight } from 'lucide-react';
-import { useState } from 'react';
+import {
+  MoreVertical, Pencil, Trash2, ArrowLeftRight, Circle,
+  UtensilsCrossed, Car, Receipt, ShoppingBag, Music, HeartPulse, PiggyBank,
+  Briefcase, Laptop, Coins,
+  ShoppingCart, Utensils, Zap, Heart, Home, Shirt,
+  Gamepad2, BookOpen, Plane, Gift, Coffee, TrendingUp, DollarSign,
+} from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+
+const CATEGORY_ICONS = {
+  UtensilsCrossed, Car, Receipt, ShoppingBag, Music, HeartPulse, PiggyBank,
+  Briefcase, Laptop, Coins, Circle,
+  ShoppingCart, Utensils, Zap, Heart, Home, Shirt,
+  Gamepad2, BookOpen, Plane, Gift, Coffee, TrendingUp, DollarSign,
+};
 import { formatPHP, formatDate } from '../../lib/format';
 import { useBudget } from '../../context/BudgetContext';
 import { useAccounts } from '../../hooks/useAccounts';
@@ -10,10 +22,26 @@ export default function TransactionRow({ tx, onEdit, onDelete }) {
   const { state } = useBudget();
   const { accounts } = useAccounts();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function handleOutside(e) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+    };
+  }, [menuOpen]);
 
   const isTransfer = tx.type === 'transfer';
   const category   = state.categories.find(c => c.id === tx.categoryId);
-  const Icon       = isTransfer ? ArrowLeftRight : ((category && Icons[category.icon]) || Icons.Circle);
+  const Icon       = isTransfer ? ArrowLeftRight : (CATEGORY_ICONS[category?.icon] || Circle);
 
   const fromAccount = isTransfer ? accounts.find(a => a.id === tx.fromAccountId) : null;
   const toAccount   = isTransfer ? accounts.find(a => a.id === tx.toAccountId)   : null;
@@ -51,7 +79,7 @@ export default function TransactionRow({ tx, onEdit, onDelete }) {
         <div className="text-xs text-slate-500 dark:text-slate-400">{subtitle}</div>
       </div>
       <div className={`font-semibold ${amountColor}`}>{sign} {formatPHP(tx.amount)}</div>
-      <div className="relative">
+      <div className="relative" ref={menuRef}>
         <button
           onClick={() => setMenuOpen(o => !o)}
           className="p-1.5 rounded-lg hover:bg-white/70 dark:hover:bg-slate-700"
@@ -61,7 +89,6 @@ export default function TransactionRow({ tx, onEdit, onDelete }) {
         {menuOpen && (
           <div
             className="absolute right-0 top-9 z-10 glass-strong p-1 min-w-[140px]"
-            onMouseLeave={() => setMenuOpen(false)}
           >
             {!isTransfer && (
               <button
