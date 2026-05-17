@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, Wallet, Target, Repeat, Settings, Sparkles } from 'lucide-react';
+import { LayoutDashboard, ArrowLeftRight, Wallet, Target, Repeat, Settings, Sparkles, CreditCard } from 'lucide-react';
 
 const links = [
   { to: '/',             label: 'Dashboard',    icon: LayoutDashboard },
@@ -7,6 +7,7 @@ const links = [
   { to: '/budgets',      label: 'Budgets',      icon: Wallet },
   { to: '/goals',        label: 'Goals',        icon: Target },
   { to: '/recurring',    label: 'Recurring',    icon: Repeat },
+  { to: '/cards',        label: 'Cards',        icon: CreditCard },
   { to: '/settings',     label: 'Settings',     icon: Settings },
 ];
 
