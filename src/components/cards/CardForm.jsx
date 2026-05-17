@@ -45,11 +45,11 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
   function submit(e) {
     e.preventDefault();
     const errs = {};
-    if (!name.trim())            errs.name           = 'Name is required';
-    if (name.trim().length > 40) errs.name           = 'Max 40 characters';
+    if (!name.trim())                 errs.name           = 'Name is required';
+    else if (name.trim().length > 40) errs.name           = 'Max 40 characters';
     const bal = Number(initialBalance);
-    if (isNaN(bal) || bal < 0)   errs.initialBalance = 'Must be 0 or more';
-    if (spendingLimit !== '' && (isNaN(Number(spendingLimit)) || Number(spendingLimit) <= 0)) {
+    if (!isFinite(bal) || isNaN(bal) || bal < 0) errs.initialBalance = 'Must be 0 or more';
+    if (spendingLimit !== '' && (!isFinite(Number(spendingLimit)) || isNaN(Number(spendingLimit)) || Number(spendingLimit) <= 0)) {
       errs.spendingLimit = 'Must be greater than 0';
     }
     setErrors(errs);
@@ -105,7 +105,7 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
       <Input
         label="Monthly Spending Limit (₱, optional)"
         type="number"
-        min="0"
+        min="0.01"
         step="0.01"
         value={spendingLimit}
         onChange={e => setSpendingLimit(e.target.value)}
