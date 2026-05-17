@@ -42,7 +42,9 @@ export default function CardItem({ account, balance }) {
           <div className="text-xs opacity-60">Account</div>
           <div className="text-sm font-semibold truncate max-w-[120px]">{account.name}</div>
         </div>
-        <div className="text-sm font-mono opacity-70 tracking-widest">•••• {account.lastFour}</div>
+        {account.lastFour && (
+          <div className="text-sm font-mono opacity-70 tracking-widest">•••• {account.lastFour}</div>
+        )}
       </div>
     </div>
   );
