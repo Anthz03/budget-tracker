@@ -12,15 +12,15 @@ const CARD_TYPES = [
   { value: 'ewallet', label: 'E-Wallet (GCash, Maya, PayPal…)' },
 ];
 
-const COLORS = [
-  { key: 'brand-300',   bg: 'bg-brand-300' },
-  { key: 'brand-400',   bg: 'bg-brand-400' },
-  { key: 'brand-500',   bg: 'bg-brand-500' },
-  { key: 'brand-600',   bg: 'bg-brand-600' },
-  { key: 'brand-700',   bg: 'bg-brand-700' },
-  { key: 'emerald-500', bg: 'bg-emerald-500' },
-  { key: 'rose-500',    bg: 'bg-rose-500' },
-  { key: 'amber-500',   bg: 'bg-amber-500' },
+const THEMES_CONFIG = [
+  { key: 'midnight',      label: 'Midnight',    gradient: 'linear-gradient(135deg, #1a1a2e, #0f3460)' },
+  { key: 'royal-blue',   label: 'Royal Blue',  gradient: 'linear-gradient(135deg, #1e3a8a, #60a5fa)' },
+  { key: 'purple-neon',  label: 'Purple Neon', gradient: 'linear-gradient(135deg, #2d1b69, #c026d3)' },
+  { key: 'emerald-glass', label: 'Emerald',    gradient: 'linear-gradient(135deg, #064e3b, #10b981)' },
+  { key: 'gold',          label: 'Gold',        gradient: 'linear-gradient(135deg, #78350f, #fbbf24)' },
+  { key: 'frosted',       label: 'Frosted',     gradient: 'linear-gradient(135deg, #f8fafc, #e2e8f0)' },
+  { key: 'rose-gold',    label: 'Rose Gold',   gradient: 'linear-gradient(135deg, #881337, #fda4af)' },
+  { key: 'ocean',         label: 'Ocean',       gradient: 'linear-gradient(135deg, #0c4a6e, #22d3ee)' },
 ];
 
 const ICON_OPTIONS = [
@@ -35,7 +35,7 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
   const [name,           setName]           = useState(initial?.name           || '');
   const [type,           setType]           = useState(initial?.type           || 'debit');
   const [bankName,       setBankName]       = useState(initial?.bankName       || '');
-  const [color,          setColor]          = useState(initial?.color          || 'brand-500');
+  const [color,          setColor]          = useState(initial?.color          || 'royal-blue');
   const [icon,           setIcon]           = useState(initial?.icon           || 'CreditCard');
   const [spendingLimit,  setSpendingLimit]  = useState(initial?.spendingLimit  ?? '');
   const [initialBalance, setInitialBalance] = useState(initial?.initialBalance ?? 0);
@@ -114,17 +114,36 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
       />
 
       <div>
-        <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Color</span>
-        <div className="flex gap-2 flex-wrap">
-          {COLORS.map(({ key, bg }) => (
+        <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Card Theme</span>
+        <div className="grid grid-cols-4 gap-2">
+          {THEMES_CONFIG.map(({ key, label, gradient }) => (
             <button
               key={key}
               type="button"
               onClick={() => setColor(key)}
-              className={`w-7 h-7 rounded-full ${bg} transition-transform ${
-                color === key ? 'ring-2 ring-offset-2 ring-brand-600 scale-110' : 'hover:scale-105'
+              className={`relative h-12 rounded-xl overflow-hidden transition-all duration-200 ${
+                color === key
+                  ? 'ring-2 ring-brand-600 ring-offset-2 scale-105 shadow-lg'
+                  : 'opacity-80 hover:opacity-100 hover:scale-[1.03]'
               }`}
-            />
+              style={{ background: gradient }}
+              title={label}
+            >
+              {color === key && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                  <div className="w-2 h-2 rounded-full bg-white shadow" />
+                </div>
+              )}
+              <div
+                className="absolute bottom-0 inset-x-0 text-[9px] font-semibold text-center pb-0.5 pt-2"
+                style={{
+                  background: 'linear-gradient(to top, rgba(0,0,0,0.5), transparent)',
+                  color: key === 'frosted' ? '#1e293b' : 'white',
+                }}
+              >
+                {label}
+              </div>
+            </button>
           ))}
         </div>
       </div>
