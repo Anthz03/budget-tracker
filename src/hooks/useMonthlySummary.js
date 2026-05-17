@@ -8,11 +8,14 @@ export function useMonthlySummary(monthIso) {
 
   return useMemo(() => {
     let income = 0, expense = 0;
-    const balanceAll = state.transactions.reduce((acc, t) =>
-      acc + (t.type === 'income' ? Number(t.amount) : -Number(t.amount)), 0);
+    const balanceAll = state.transactions.reduce((acc, t) => {
+      if (t.type === 'transfer') return acc;
+      return acc + (t.type === 'income' ? Number(t.amount) : -Number(t.amount));
+    }, 0);
 
     const expenseByCategory = {};
     for (const t of state.transactions) {
+      if (t.type === 'transfer') continue;
       if (monthKey(t.date) !== month) continue;
       if (t.type === 'income') income += Number(t.amount);
       else {
@@ -38,6 +41,7 @@ export function useLastSixMonths() {
     }
     const index = Object.fromEntries(buckets.map((b, i) => [b.month, i]));
     for (const t of state.transactions) {
+      if (t.type === 'transfer') continue;
       const m = t.date.slice(0, 7);
       if (m in index) {
         const b = buckets[index[m]];

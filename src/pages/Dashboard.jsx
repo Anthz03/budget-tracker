@@ -100,12 +100,19 @@ export default function Dashboard() {
               ? <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">No transactions yet</p>
               : <ul className="divide-y divide-brand-100 dark:divide-slate-700/60">
                   {recent.map(t => {
+                    const isTransfer = t.type === 'transfer';
                     const cat = state.categories.find(c => c.id === t.categoryId);
-                    const sign = t.type === 'income' ? '+' : '-';
+                    const label = isTransfer ? (t.note || 'Transfer') : (t.note || cat?.name);
+                    const sign  = isTransfer ? '⇄' : t.type === 'income' ? '+' : '-';
+                    const color = isTransfer
+                      ? 'text-slate-500 dark:text-slate-400'
+                      : t.type === 'income'
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : '';
                     return (
                       <li key={t.id} className="flex items-center justify-between py-2">
-                        <span className="text-sm truncate">{t.note || cat?.name}</span>
-                        <span className={`text-sm font-medium ${t.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : ''}`}>
+                        <span className="text-sm truncate">{label}</span>
+                        <span className={`text-sm font-medium ${color}`}>
                           {sign} {formatPHP(t.amount)}
                         </span>
                       </li>
