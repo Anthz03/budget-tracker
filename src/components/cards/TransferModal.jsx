@@ -97,13 +97,13 @@ export default function TransferModal({ open, onClose }) {
           value={amount}
           onChange={e => setAmount(e.target.value)}
           error={errors.amount}
-          autoFocus
         />
 
         <Input
           label="Date"
           type="date"
           value={date}
+          max={todayISO()}
           onChange={e => setDate(e.target.value)}
           error={errors.date}
         />
