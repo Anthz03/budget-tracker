@@ -31,6 +31,7 @@ export default function Filters() {
         { value: 'all', label: 'All' },
         { value: 'income', label: 'Income' },
         { value: 'expense', label: 'Expense' },
+        { value: 'transfer', label: 'Transfer' },
       ]} />
       <Select label="Category" value={categoryId} onChange={e => set('category', e.target.value)}
         options={[{ value: '', label: 'All categories' }, ...state.categories.map(c => ({ value: c.id, label: c.name }))]} />
