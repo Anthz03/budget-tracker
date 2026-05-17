@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import Input from '../ui/Input';
 import Select from '../ui/Select';
 import Button from '../ui/Button';
@@ -8,25 +8,24 @@ import { todayISO } from '../../lib/format';
 
 export default function TransactionForm({ initial, onSubmit, onCancel, onTransferMode }) {
   const { state } = useBudget();
-  const [type,       setType]       = useState(initial?.type === 'transfer' ? 'expense' : (initial?.type || 'expense'));
-  const [amount,     setAmount]     = useState(initial?.amount ?? '');
-  const [categoryId, setCategoryId] = useState(initial?.categoryId || '');
-  const [date,       setDate]       = useState(initial?.date || todayISO());
-  const [note,       setNote]       = useState(initial?.note || '');
-  const [accountId,  setAccountId]  = useState(initial?.accountId || '');
-  const [errors,     setErrors]     = useState({});
+  const [type,          setType]          = useState(initial?.type === 'transfer' ? 'expense' : (initial?.type || 'expense'));
+  const [amount,        setAmount]        = useState(initial?.amount ?? '');
+  const [categoryIdRaw, setCategoryId]    = useState(initial?.categoryId || '');
+  const [date,          setDate]          = useState(initial?.date || todayISO());
+  const [note,          setNote]          = useState(initial?.note || '');
+  const [accountId,     setAccountId]     = useState(initial?.accountId || '');
+  const [errors,        setErrors]        = useState({});
 
   const categories = useMemo(
     () => state.categories.filter(c => c.type === type),
     [state.categories, type]
   );
 
-  useEffect(() => {
-    if (!categories.find(c => c.id === categoryId)) {
-      setCategoryId(categories[0]?.id || '');
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [type, categories]);
+  // Auto-select the first category when type changes and previous selection is invalid
+  const categoryId = useMemo(
+    () => categories.find(c => c.id === categoryIdRaw) ? categoryIdRaw : (categories[0]?.id || ''),
+    [categories, categoryIdRaw]
+  );
 
   function submit(e) {
     e.preventDefault();

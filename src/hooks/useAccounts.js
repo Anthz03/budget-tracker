@@ -5,7 +5,7 @@ import { todayISO, monthKey } from '../lib/format';
 
 export function useAccounts() {
   const { state, dispatch } = useBudget();
-  const accounts = state.accounts || [];
+  const accounts = useMemo(() => state.accounts || [], [state.accounts]);
   const { transactions } = state;
 
   const balanceFor = useMemo(() => {
