@@ -122,7 +122,7 @@ export default function CardItem({ account, balance }) {
         height: '200px',
         borderRadius: '20px',
         background: theme.gradient,
-        boxShadow: hovered ? theme.glowHover : theme.glow,
+        boxShadow: hovered ? '0 24px 48px rgba(0,0,0,0.22)' : '0 10px 30px rgba(0,0,0,0.15)',
         transform: hovered ? 'translateY(-8px) scale(1.025)' : 'translateY(0) scale(1)',
         transition: 'transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease',
         overflow: 'hidden',
