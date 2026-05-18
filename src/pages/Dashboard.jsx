@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Wallet, ArrowDownLeft, ArrowUpRight, PiggyBank, ArrowRight } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, PiggyBank, ArrowRight } from 'lucide-react';
 import Topbar from '../components/nav/Topbar';
 import GlassCard from '../components/ui/GlassCard';
 import Modal from '../components/ui/Modal';
@@ -64,8 +64,7 @@ export default function Dashboard() {
       <div className="px-4 md:px-6 pb-8 space-y-4">
         <AccountSummary />
         {/* KPI cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Kpi icon={Wallet}        tone="brand"   label="Balance"      value={formatPHP(summary.balance)} />
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           <Kpi icon={ArrowDownLeft} tone="emerald" label="Income"       value={formatPHP(summary.income)} />
           <Kpi icon={ArrowUpRight}  tone="rose"    label="Expenses"     value={formatPHP(summary.expense)} />
           <Kpi icon={PiggyBank}     tone="brand"   label="Savings rate" value={`${Math.round(summary.savingsRate)}%`} />
