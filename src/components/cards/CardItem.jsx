@@ -102,37 +102,45 @@ const THEMES = {
 };
 
 const PATTERN_OVERLAYS = {
-  none: null,
-  stripes: (
+  none: () => null,
+  stripes: (isDark) => (
     <div
       className="absolute inset-0 pointer-events-none"
       style={{
-        backgroundImage:
-          'repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 2px, transparent 2px, transparent 14px)',
+        backgroundImage: isDark
+          ? 'repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 2px, transparent 2px, transparent 14px)'
+          : 'repeating-linear-gradient(45deg, rgba(30,41,59,0.08) 0px, rgba(30,41,59,0.08) 2px, transparent 2px, transparent 14px)',
       }}
     />
   ),
-  geometric: (
+  geometric: (isDark) => (
     <div
       className="absolute inset-0 pointer-events-none"
       style={{
-        backgroundImage: [
-          'repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 18px)',
-          'repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 18px)',
-        ].join(', '),
+        backgroundImage: isDark
+          ? [
+              'repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 18px)',
+              'repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 18px)',
+            ].join(', ')
+          : [
+              'repeating-linear-gradient(45deg, rgba(30,41,59,0.07) 0px, rgba(30,41,59,0.07) 1px, transparent 1px, transparent 18px)',
+              'repeating-linear-gradient(-45deg, rgba(30,41,59,0.07) 0px, rgba(30,41,59,0.07) 1px, transparent 1px, transparent 18px)',
+            ].join(', '),
       }}
     />
   ),
-  dots: (
+  dots: (isDark) => (
     <div
       className="absolute inset-0 pointer-events-none"
       style={{
-        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.2) 1.2px, transparent 1.2px)',
+        backgroundImage: isDark
+          ? 'radial-gradient(circle, rgba(255,255,255,0.2) 1.2px, transparent 1.2px)'
+          : 'radial-gradient(circle, rgba(30,41,59,0.18) 1.2px, transparent 1.2px)',
         backgroundSize: '13px 13px',
       }}
     />
   ),
-  brush: (
+  brush: (isDark) => (
     <svg
       className="absolute inset-0 w-full h-full pointer-events-none"
       viewBox="0 0 320 200"
@@ -140,49 +148,51 @@ const PATTERN_OVERLAYS = {
       xmlns="http://www.w3.org/2000/svg"
       style={{ opacity: 0.18 }}
     >
-      <path d="M-10,40 Q50,28 110,44 Q170,60 230,38 Q290,18 330,32" stroke="white" strokeWidth="8" fill="none" strokeLinecap="round" opacity="0.6"/>
-      <path d="M-10,80 Q60,66 120,84 Q185,102 245,76 Q305,52 330,68" stroke="white" strokeWidth="5" fill="none" strokeLinecap="round" opacity="0.5"/>
-      <path d="M-10,120 Q55,106 115,124 Q175,142 235,118 Q295,94 330,110" stroke="white" strokeWidth="9" fill="none" strokeLinecap="round" opacity="0.4"/>
-      <path d="M-10,160 Q65,146 125,164 Q190,182 250,156 Q310,132 330,150" stroke="white" strokeWidth="6" fill="none" strokeLinecap="round" opacity="0.55"/>
+      <path d="M-10,40 Q50,28 110,44 Q170,60 230,38 Q290,18 330,32" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="8" fill="none" strokeLinecap="round" opacity="0.6"/>
+      <path d="M-10,80 Q60,66 120,84 Q185,102 245,76 Q305,52 330,68" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="5" fill="none" strokeLinecap="round" opacity="0.5"/>
+      <path d="M-10,120 Q55,106 115,124 Q175,142 235,118 Q295,94 330,110" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="9" fill="none" strokeLinecap="round" opacity="0.4"/>
+      <path d="M-10,160 Q65,146 125,164 Q190,182 250,156 Q310,132 330,150" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="6" fill="none" strokeLinecap="round" opacity="0.55"/>
     </svg>
   ),
-  circuit: (
+  circuit: (isDark) => (
     <svg
       className="absolute inset-0 w-full h-full pointer-events-none"
       viewBox="0 0 320 200"
+      preserveAspectRatio="none"
       xmlns="http://www.w3.org/2000/svg"
       style={{ opacity: 0.18 }}
     >
-      <line x1="0" y1="50" x2="90" y2="50" stroke="white" strokeWidth="1"/>
-      <line x1="90" y1="50" x2="90" y2="85" stroke="white" strokeWidth="1"/>
-      <line x1="90" y1="85" x2="200" y2="85" stroke="white" strokeWidth="1"/>
-      <line x1="200" y1="85" x2="200" y2="50" stroke="white" strokeWidth="1"/>
-      <line x1="200" y1="50" x2="320" y2="50" stroke="white" strokeWidth="1"/>
-      <circle cx="90" cy="50" r="3.5" fill="white"/>
-      <circle cx="200" cy="50" r="3.5" fill="white"/>
-      <circle cx="90" cy="85" r="3.5" fill="white"/>
-      <circle cx="200" cy="85" r="3.5" fill="white"/>
-      <line x1="30" y1="130" x2="135" y2="130" stroke="white" strokeWidth="1"/>
-      <line x1="135" y1="130" x2="135" y2="160" stroke="white" strokeWidth="1"/>
-      <line x1="135" y1="160" x2="265" y2="160" stroke="white" strokeWidth="1"/>
-      <line x1="265" y1="160" x2="265" y2="130" stroke="white" strokeWidth="1"/>
-      <line x1="265" y1="130" x2="320" y2="130" stroke="white" strokeWidth="1"/>
-      <circle cx="135" cy="130" r="3.5" fill="white"/>
-      <circle cx="265" cy="130" r="3.5" fill="white"/>
-      <circle cx="135" cy="160" r="3.5" fill="white"/>
-      <circle cx="265" cy="160" r="3.5" fill="white"/>
-      <line x1="55" y1="50" x2="55" y2="130" stroke="white" strokeWidth="1" strokeDasharray="4,4" opacity="0.5"/>
-      <line x1="240" y1="85" x2="240" y2="160" stroke="white" strokeWidth="1" strokeDasharray="4,4" opacity="0.5"/>
-      <rect x="72" y="44" width="36" height="12" rx="2" fill="none" stroke="white" strokeWidth="0.8" opacity="0.6"/>
-      <rect x="182" y="44" width="36" height="12" rx="2" fill="none" stroke="white" strokeWidth="0.8" opacity="0.6"/>
-      <rect x="117" y="124" width="36" height="12" rx="2" fill="none" stroke="white" strokeWidth="0.8" opacity="0.6"/>
-      <rect x="247" y="124" width="36" height="12" rx="2" fill="none" stroke="white" strokeWidth="0.8" opacity="0.6"/>
+      <line x1="0" y1="50" x2="90" y2="50" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="90" y1="50" x2="90" y2="85" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="90" y1="85" x2="200" y2="85" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="200" y1="85" x2="200" y2="50" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="200" y1="50" x2="320" y2="50" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <circle cx="90" cy="50" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="200" cy="50" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="90" cy="85" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="200" cy="85" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <line x1="30" y1="130" x2="135" y2="130" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="135" y1="130" x2="135" y2="160" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="135" y1="160" x2="265" y2="160" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="265" y1="160" x2="265" y2="130" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="265" y1="130" x2="320" y2="130" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <circle cx="135" cy="130" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="265" cy="130" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="135" cy="160" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="265" cy="160" r="3.5" fill={isDark ? 'white' : '#1e293b'}/>
+      <line x1="55" y1="50" x2="55" y2="130" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1" strokeDasharray="4,4" opacity="0.5"/>
+      <line x1="240" y1="85" x2="240" y2="160" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1" strokeDasharray="4,4" opacity="0.5"/>
+      <rect x="72" y="44" width="36" height="12" rx="2" fill="none" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="0.8" opacity="0.6"/>
+      <rect x="182" y="44" width="36" height="12" rx="2" fill="none" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="0.8" opacity="0.6"/>
+      <rect x="117" y="124" width="36" height="12" rx="2" fill="none" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="0.8" opacity="0.6"/>
+      <rect x="247" y="124" width="36" height="12" rx="2" fill="none" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="0.8" opacity="0.6"/>
     </svg>
   ),
 };
 
-function renderPattern(pattern) {
-  return PATTERN_OVERLAYS[pattern] ?? null;
+function renderPattern(pattern, theme) {
+  const isDark = theme.textColor === '#ffffff';
+  return PATTERN_OVERLAYS[pattern]?.(isDark) ?? null;
 }
 
 const DEFAULT_THEME = THEMES['royal-blue'];
@@ -233,7 +243,7 @@ export default function CardItem({ account, balance }) {
         }}
       />
 
-      {renderPattern(account.pattern)}
+      {renderPattern(account.pattern, theme)}
 
       {/* Card content */}
       <div className="relative z-10 flex flex-col h-full p-6">
