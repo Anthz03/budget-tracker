@@ -40,67 +40,76 @@ const PATTERNS_CONFIG = [
   { key: 'circuit',   label: 'Circuit' },
 ];
 
+// Must stay in sync with PATTERNS_CONFIG — add an entry here for every new pattern key.
 const SWATCH_OVERLAYS = {
-  none: null,
-  stripes: (
+  none: () => null,
+  stripes: (isDark) => (
     <div
       className="absolute inset-0 pointer-events-none"
       style={{
-        backgroundImage:
-          'repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0.15) 2px, transparent 2px, transparent 10px)',
+        backgroundImage: isDark
+          ? 'repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0.15) 2px, transparent 2px, transparent 10px)'
+          : 'repeating-linear-gradient(45deg, rgba(30,41,59,0.12) 0px, rgba(30,41,59,0.12) 2px, transparent 2px, transparent 10px)',
       }}
     />
   ),
-  geometric: (
+  geometric: (isDark) => (
     <div
       className="absolute inset-0 pointer-events-none"
       style={{
-        backgroundImage: [
-          'repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 12px)',
-          'repeating-linear-gradient(-45deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 12px)',
-        ].join(', '),
+        backgroundImage: isDark
+          ? [
+              'repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 12px)',
+              'repeating-linear-gradient(-45deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 12px)',
+            ].join(', ')
+          : [
+              'repeating-linear-gradient(45deg, rgba(30,41,59,0.10) 0px, rgba(30,41,59,0.10) 1px, transparent 1px, transparent 12px)',
+              'repeating-linear-gradient(-45deg, rgba(30,41,59,0.10) 0px, rgba(30,41,59,0.10) 1px, transparent 1px, transparent 12px)',
+            ].join(', '),
       }}
     />
   ),
-  dots: (
+  dots: (isDark) => (
     <div
       className="absolute inset-0 pointer-events-none"
       style={{
-        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)',
+        backgroundImage: isDark
+          ? 'radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)'
+          : 'radial-gradient(circle, rgba(30,41,59,0.22) 1px, transparent 1px)',
         backgroundSize: '8px 8px',
       }}
     />
   ),
-  brush: (
+  brush: (isDark) => (
     <svg
       className="absolute inset-0 w-full h-full pointer-events-none"
       viewBox="0 0 56 40"
       preserveAspectRatio="none"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ opacity: 0.35 }}
+      style={{ opacity: isDark ? 0.35 : 0.25 }}
     >
-      <path d="M-2,10 Q14,5 28,11 Q42,17 58,9"  stroke="white" strokeWidth="4" fill="none" strokeLinecap="round"/>
-      <path d="M-2,22 Q14,17 28,23 Q42,29 58,21" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
-      <path d="M-2,34 Q14,29 28,35 Q42,41 58,33" stroke="white" strokeWidth="5" fill="none" strokeLinecap="round"/>
+      <path d="M-2,10 Q14,5 28,11 Q42,17 58,9"  stroke={isDark ? 'white' : '#1e293b'} strokeWidth="4" fill="none" strokeLinecap="round"/>
+      <path d="M-2,22 Q14,17 28,23 Q42,29 58,21" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="3" fill="none" strokeLinecap="round"/>
+      <path d="M-2,34 Q14,29 28,35 Q42,41 58,33" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="5" fill="none" strokeLinecap="round"/>
     </svg>
   ),
-  circuit: (
+  circuit: (isDark) => (
     <svg
       className="absolute inset-0 w-full h-full pointer-events-none"
       viewBox="0 0 56 40"
       preserveAspectRatio="none"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ opacity: 0.35 }}
+      style={{ opacity: isDark ? 0.35 : 0.25 }}
     >
-      <line x1="0"  y1="14" x2="20" y2="14" stroke="white" strokeWidth="1"/>
-      <line x1="20" y1="14" x2="20" y2="26" stroke="white" strokeWidth="1"/>
-      <line x1="20" y1="26" x2="40" y2="26" stroke="white" strokeWidth="1"/>
-      <line x1="40" y1="26" x2="40" y2="14" stroke="white" strokeWidth="1"/>
-      <line x1="40" y1="14" x2="56" y2="14" stroke="white" strokeWidth="1"/>
-      <circle cx="20" cy="14" r="2" fill="white"/>
-      <circle cx="40" cy="14" r="2" fill="white"/>
-      <circle cx="20" cy="26" r="2" fill="white"/>
-      <circle cx="40" cy="26" r="2" fill="white"/>
+      <line x1="0"  y1="14" x2="20" y2="14" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="20" y1="14" x2="20" y2="26" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="20" y1="26" x2="40" y2="26" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="40" y1="26" x2="40" y2="14" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <line x1="40" y1="14" x2="56" y2="14" stroke={isDark ? 'white' : '#1e293b'} strokeWidth="1"/>
+      <circle cx="20" cy="14" r="2" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="40" cy="14" r="2" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="20" cy="26" r="2" fill={isDark ? 'white' : '#1e293b'}/>
+      <circle cx="40" cy="26" r="2" fill={isDark ? 'white' : '#1e293b'}/>
     </svg>
   ),
 };
@@ -228,6 +237,7 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
         <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Card Pattern</span>
         <div className="flex flex-wrap gap-2">
           {(() => {
+            const isSwatchDark = color !== 'frosted';
             const swatchGradient =
               THEMES_CONFIG.find(t => t.key === color)?.gradient ||
               'linear-gradient(135deg, #1e3a8a, #60a5fa)';
@@ -244,7 +254,7 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
                 style={{ background: swatchGradient }}
                 title={label}
               >
-                {SWATCH_OVERLAYS[key]}
+                {SWATCH_OVERLAYS[key]?.(isSwatchDark)}
                 <div
                   className="absolute bottom-0 inset-x-0 text-[8px] font-semibold text-center pb-0.5 pt-1.5 pointer-events-none"
                   style={{
