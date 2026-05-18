@@ -1,7 +1,4 @@
 import { useState } from 'react';
-import { CreditCard, Wallet, Banknote, Building2, Smartphone } from 'lucide-react';
-
-const ICONS = { CreditCard, Wallet, Banknote, Building2, Smartphone };
 
 const TYPE_LABELS = {
   debit: 'Debit', credit: 'Credit', cash: 'Cash', bank: 'Bank', ewallet: 'E-Wallet',
@@ -11,8 +8,8 @@ const TYPE_LABELS = {
 const THEMES = {
   // ── Premium themes ──────────────────────────────────────────────────────────
   'midnight': {
-    gradient:    'linear-gradient(135deg, #1a1a2e 0%, #16213e 45%, #0f3460 100%)',
-    shine:       'rgba(165, 180, 252, 0.12)',
+    gradient:    'linear-gradient(135deg, #0d0d1a 0%, #0e1628 45%, #082040 100%)',
+    shine:       'rgba(165, 180, 252, 0.10)',
     glow:        '0 20px 60px rgba(99, 102, 241, 0.45), 0 0 0 1px rgba(255,255,255,0.07)',
     glowHover:   '0 30px 80px rgba(99, 102, 241, 0.65), 0 0 0 1px rgba(255,255,255,0.12)',
     chip:        'linear-gradient(135deg, #a5b4fc 0%, #818cf8 100%)',
@@ -21,8 +18,8 @@ const THEMES = {
     subColor:    'rgba(255,255,255,0.55)',
   },
   'royal-blue': {
-    gradient:    'linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #60a5fa 100%)',
-    shine:       'rgba(147, 197, 253, 0.18)',
+    gradient:    'linear-gradient(135deg, #172c6b 0%, #1a4db8 55%, #2563eb 100%)',
+    shine:       'rgba(147, 197, 253, 0.15)',
     glow:        '0 20px 60px rgba(37, 99, 235, 0.5), 0 0 0 1px rgba(255,255,255,0.1)',
     glowHover:   '0 30px 80px rgba(37, 99, 235, 0.7), 0 0 0 1px rgba(255,255,255,0.15)',
     chip:        'linear-gradient(135deg, #fbbf24 0%, #d97706 100%)',
@@ -31,8 +28,8 @@ const THEMES = {
     subColor:    'rgba(255,255,255,0.6)',
   },
   'purple-neon': {
-    gradient:    'linear-gradient(135deg, #2d1b69 0%, #7c3aed 50%, #c026d3 100%)',
-    shine:       'rgba(233, 213, 255, 0.15)',
+    gradient:    'linear-gradient(135deg, #1e1047 0%, #5b21b6 50%, #86198f 100%)',
+    shine:       'rgba(233, 213, 255, 0.12)',
     glow:        '0 20px 60px rgba(139, 92, 246, 0.55), 0 0 0 1px rgba(192, 38, 211, 0.25)',
     glowHover:   '0 30px 80px rgba(139, 92, 246, 0.75), 0 0 0 1px rgba(192, 38, 211, 0.4)',
     chip:        'linear-gradient(135deg, #f9a8d4 0%, #e879f9 100%)',
@@ -41,8 +38,8 @@ const THEMES = {
     subColor:    'rgba(255,255,255,0.6)',
   },
   'emerald-glass': {
-    gradient:    'linear-gradient(135deg, #064e3b 0%, #065f46 40%, #10b981 100%)',
-    shine:       'rgba(167, 243, 208, 0.18)',
+    gradient:    'linear-gradient(135deg, #022c22 0%, #034033 40%, #065f46 100%)',
+    shine:       'rgba(167, 243, 208, 0.14)',
     glow:        '0 20px 60px rgba(16, 185, 129, 0.4), 0 0 0 1px rgba(255,255,255,0.09)',
     glowHover:   '0 30px 80px rgba(16, 185, 129, 0.6), 0 0 0 1px rgba(255,255,255,0.14)',
     chip:        'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
@@ -51,8 +48,8 @@ const THEMES = {
     subColor:    'rgba(255,255,255,0.55)',
   },
   'gold': {
-    gradient:    'linear-gradient(135deg, #78350f 0%, #b45309 35%, #d97706 65%, #fbbf24 100%)',
-    shine:       'rgba(254, 240, 138, 0.22)',
+    gradient:    'linear-gradient(135deg, #5c2808 0%, #92400e 35%, #b45309 65%, #d97706 100%)',
+    shine:       'rgba(254, 240, 138, 0.18)',
     glow:        '0 20px 60px rgba(217, 119, 6, 0.5), 0 0 0 1px rgba(254, 240, 138, 0.2)',
     glowHover:   '0 30px 80px rgba(217, 119, 6, 0.7), 0 0 0 1px rgba(254, 240, 138, 0.35)',
     chip:        'linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%)',
@@ -61,18 +58,18 @@ const THEMES = {
     subColor:    'rgba(255,255,255,0.65)',
   },
   'frosted': {
-    gradient:    'linear-gradient(135deg, rgba(248,250,252,0.95) 0%, rgba(226,232,240,0.9) 100%)',
-    shine:       'rgba(255, 255, 255, 0.55)',
+    gradient:    'linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%)',
+    shine:       'rgba(255, 255, 255, 0.45)',
     glow:        '0 20px 60px rgba(148, 163, 184, 0.35), 0 0 0 1px rgba(148,163,184,0.3)',
     glowHover:   '0 30px 80px rgba(148, 163, 184, 0.5), 0 0 0 1px rgba(148,163,184,0.5)',
-    chip:        'linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%)',
+    chip:        'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)',
     accent:      'rgba(71, 85, 105, 0.7)',
     textColor:   '#1e293b',
     subColor:    'rgba(71, 85, 105, 0.65)',
   },
   'rose-gold': {
-    gradient:    'linear-gradient(135deg, #881337 0%, #e11d48 40%, #fb7185 75%, #fda4af 100%)',
-    shine:       'rgba(255, 228, 230, 0.2)',
+    gradient:    'linear-gradient(135deg, #6b0f2a 0%, #be123c 40%, #e11d48 75%, #fb7185 100%)',
+    shine:       'rgba(255, 228, 230, 0.16)',
     glow:        '0 20px 60px rgba(225, 29, 72, 0.45), 0 0 0 1px rgba(255,228,230,0.2)',
     glowHover:   '0 30px 80px rgba(225, 29, 72, 0.65), 0 0 0 1px rgba(255,228,230,0.35)',
     chip:        'linear-gradient(135deg, #fde68a 0%, #f59e0b 100%)',
@@ -81,8 +78,8 @@ const THEMES = {
     subColor:    'rgba(255,255,255,0.65)',
   },
   'ocean': {
-    gradient:    'linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #22d3ee 100%)',
-    shine:       'rgba(186, 230, 253, 0.18)',
+    gradient:    'linear-gradient(135deg, #082f4a 0%, #0369a1 50%, #0891b2 100%)',
+    shine:       'rgba(186, 230, 253, 0.14)',
     glow:        '0 20px 60px rgba(6, 182, 212, 0.4), 0 0 0 1px rgba(255,255,255,0.09)',
     glowHover:   '0 30px 80px rgba(6, 182, 212, 0.6), 0 0 0 1px rgba(255,255,255,0.14)',
     chip:        'linear-gradient(135deg, #fbbf24 0%, #d97706 100%)',
@@ -91,14 +88,14 @@ const THEMES = {
     subColor:    'rgba(255,255,255,0.6)',
   },
   // ── Legacy color keys (backward compat for existing accounts) ────────────────
-  'brand-300':   { gradient: 'linear-gradient(135deg, #93c5fd, #60a5fa)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(96,165,250,0.35)', glowHover: '0 28px 56px rgba(96,165,250,0.55)', chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
-  'brand-400':   { gradient: 'linear-gradient(135deg, #60a5fa, #3b82f6)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(59,130,246,0.4)',  glowHover: '0 28px 56px rgba(59,130,246,0.6)',  chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
-  'brand-500':   { gradient: 'linear-gradient(135deg, #3b82f6, #2563eb)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(37,99,235,0.4)',   glowHover: '0 28px 56px rgba(37,99,235,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
-  'brand-600':   { gradient: 'linear-gradient(135deg, #2563eb, #1d4ed8)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(29,78,216,0.4)',   glowHover: '0 28px 56px rgba(29,78,216,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
-  'brand-700':   { gradient: 'linear-gradient(135deg, #1d4ed8, #1e40af)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(30,64,175,0.4)',   glowHover: '0 28px 56px rgba(30,64,175,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
-  'emerald-500': { gradient: 'linear-gradient(135deg, #10b981, #059669)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(16,185,129,0.4)',  glowHover: '0 28px 56px rgba(16,185,129,0.6)',  chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
-  'rose-500':    { gradient: 'linear-gradient(135deg, #f43f5e, #e11d48)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(244,63,94,0.4)',   glowHover: '0 28px 56px rgba(244,63,94,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
-  'amber-500':   { gradient: 'linear-gradient(135deg, #f59e0b, #d97706)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(245,158,11,0.4)',  glowHover: '0 28px 56px rgba(245,158,11,0.6)',  chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'brand-300':   { gradient: 'linear-gradient(135deg, #3b82f6, #2563eb)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(96,165,250,0.35)', glowHover: '0 28px 56px rgba(96,165,250,0.55)', chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'brand-400':   { gradient: 'linear-gradient(135deg, #2563eb, #1d4ed8)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(59,130,246,0.4)',  glowHover: '0 28px 56px rgba(59,130,246,0.6)',  chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'brand-500':   { gradient: 'linear-gradient(135deg, #1d4ed8, #1e40af)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(37,99,235,0.4)',   glowHover: '0 28px 56px rgba(37,99,235,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'brand-600':   { gradient: 'linear-gradient(135deg, #1e40af, #1e3a8a)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(29,78,216,0.4)',   glowHover: '0 28px 56px rgba(29,78,216,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'brand-700':   { gradient: 'linear-gradient(135deg, #1e3a8a, #172c6b)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(30,64,175,0.4)',   glowHover: '0 28px 56px rgba(30,64,175,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'emerald-500': { gradient: 'linear-gradient(135deg, #059669, #047857)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(16,185,129,0.4)',  glowHover: '0 28px 56px rgba(16,185,129,0.6)',  chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'rose-500':    { gradient: 'linear-gradient(135deg, #be123c, #9f1239)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(244,63,94,0.4)',   glowHover: '0 28px 56px rgba(244,63,94,0.6)',   chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
+  'amber-500':   { gradient: 'linear-gradient(135deg, #b45309, #92400e)', shine: 'rgba(255,255,255,0.18)', glow: '0 20px 40px rgba(245,158,11,0.4)',  glowHover: '0 28px 56px rgba(245,158,11,0.6)',  chip: 'linear-gradient(135deg,#fbbf24,#d97706)', accent: 'rgba(255,255,255,0.8)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.6)' },
 };
 
 const PATTERN_OVERLAYS = {
@@ -199,7 +196,6 @@ const DEFAULT_THEME = THEMES['royal-blue'];
 
 export default function CardItem({ account, balance }) {
   const [hovered, setHovered] = useState(false);
-  const Icon  = ICONS[account.icon] || CreditCard;
   const theme = THEMES[account.color] || DEFAULT_THEME;
 
   const displayBalance = Number(balance || 0).toLocaleString('en-PH', {
@@ -246,23 +242,27 @@ export default function CardItem({ account, balance }) {
       {renderPattern(account.pattern, theme)}
 
       {/* Card content */}
-      <div className="relative z-10 flex flex-col h-full p-6">
+      <div className="relative z-10 flex flex-col h-full p-6" style={{ fontFamily: "'Poppins', sans-serif" }}>
 
-        {/* Row 1: icon + type */}
-        <div className="flex items-center justify-between">
-          <Icon className="w-7 h-7" style={{ color: theme.accent }} />
-          <span
-            className="text-[10px] font-semibold tracking-[0.2em] uppercase"
-            style={{ color: theme.subColor }}
-          >
-            {TYPE_LABELS[account.type] || account.type}
-          </span>
-        </div>
+        {/* Row 1: card name (left) + EMV chip (right) */}
+        <div className="flex items-start justify-between">
+          <div className="min-w-0">
+            <div
+              className="text-sm font-semibold truncate"
+              style={{ color: theme.textColor, maxWidth: '180px' }}
+            >
+              {account.name}
+            </div>
+            {account.bankName && (
+              <div className="text-[10px] mt-0.5" style={{ color: theme.subColor }}>
+                {account.bankName}
+              </div>
+            )}
+          </div>
 
-        {/* Row 2: EMV chip */}
-        <div className="mt-4">
+          {/* EMV chip */}
           <div
-            className="relative overflow-hidden"
+            className="relative overflow-hidden shrink-0"
             style={{
               width: '40px',
               height: '28px',
@@ -271,7 +271,6 @@ export default function CardItem({ account, balance }) {
               boxShadow: '0 1px 4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.3)',
             }}
           >
-            {/* Chip internal grid lines */}
             <div className="absolute inset-0" style={{
               backgroundImage: `
                 linear-gradient(rgba(0,0,0,0.12) 1px, transparent 1px),
@@ -283,30 +282,25 @@ export default function CardItem({ account, balance }) {
         </div>
 
         {/* Row 3: card number */}
-        <div
-          className="mt-3 font-mono text-sm tracking-[0.22em]"
-          style={{ color: theme.subColor }}
-        >
-          {'•••• •••• •••• '}{account.lastFour || '····'}
+        <div className="flex flex-col mt-auto mb-auto pt-4">
+          <div className="text-[8px] tracking-widest mb-1" style={{ color: theme.subColor }}>
+            Card Number
+          </div>
+          <div
+            className="text-sm tracking-[0.22em]"
+            style={{ color: theme.textColor }}
+          >
+            {'•••• •••• •••• '}{account.lastFour || '····'}
+          </div>
         </div>
 
-        {/* Row 4: name + balance */}
+        {/* Row 4: type + balance */}
         <div className="flex items-end justify-between mt-auto">
-          <div className="min-w-0">
-            <div className="text-[9px] uppercase tracking-widest mb-0.5" style={{ color: theme.subColor }}>
-              Account Holder
-            </div>
-            <div
-              className="text-sm font-semibold truncate"
-              style={{ color: theme.textColor, maxWidth: '160px' }}
-            >
-              {account.name}
-            </div>
-            {account.bankName && (
-              <div className="text-[10px] mt-0.5" style={{ color: theme.subColor }}>
-                {account.bankName}
-              </div>
-            )}
+          <div
+            className="text-xs font-semibold tracking-[0.12em] uppercase"
+            style={{ color: theme.subColor }}
+          >
+            {TYPE_LABELS[account.type] || account.type}
           </div>
 
           <div className="text-right shrink-0 ml-3">
