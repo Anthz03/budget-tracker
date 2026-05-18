@@ -227,11 +227,11 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
       <div>
         <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Card Pattern</span>
         <div className="flex flex-wrap gap-2">
-          {PATTERNS_CONFIG.map(({ key, label }) => {
-            const gradient =
+          {(() => {
+            const swatchGradient =
               THEMES_CONFIG.find(t => t.key === color)?.gradient ||
               'linear-gradient(135deg, #1e3a8a, #60a5fa)';
-            return (
+            return PATTERNS_CONFIG.map(({ key, label }) => (
               <button
                 key={key}
                 type="button"
@@ -241,7 +241,7 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
                     ? 'ring-2 ring-brand-600 ring-offset-2 scale-105 shadow-lg'
                     : 'opacity-75 hover:opacity-100 hover:scale-[1.03]'
                 }`}
-                style={{ background: gradient }}
+                style={{ background: swatchGradient }}
                 title={label}
               >
                 {SWATCH_OVERLAYS[key]}
@@ -249,14 +249,14 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
                   className="absolute bottom-0 inset-x-0 text-[8px] font-semibold text-center pb-0.5 pt-1.5 pointer-events-none"
                   style={{
                     background: 'linear-gradient(to top, rgba(0,0,0,0.55), transparent)',
-                    color: 'white',
+                    color: color === 'frosted' ? '#1e293b' : 'white',
                   }}
                 >
                   {label}
                 </div>
               </button>
-            );
-          })}
+            ));
+          })()}
         </div>
       </div>
 
