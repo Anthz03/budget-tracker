@@ -31,6 +31,80 @@ const ICON_OPTIONS = [
   { key: 'Smartphone', Icon: Smartphone },
 ];
 
+const PATTERNS_CONFIG = [
+  { key: 'none',      label: 'None' },
+  { key: 'stripes',   label: 'Stripe' },
+  { key: 'geometric', label: 'Geo' },
+  { key: 'dots',      label: 'Dots' },
+  { key: 'brush',     label: 'Brush' },
+  { key: 'circuit',   label: 'Circuit' },
+];
+
+const SWATCH_OVERLAYS = {
+  none: null,
+  stripes: (
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        backgroundImage:
+          'repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0.15) 2px, transparent 2px, transparent 10px)',
+      }}
+    />
+  ),
+  geometric: (
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        backgroundImage: [
+          'repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 12px)',
+          'repeating-linear-gradient(-45deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 12px)',
+        ].join(', '),
+      }}
+    />
+  ),
+  dots: (
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px)',
+        backgroundSize: '8px 8px',
+      }}
+    />
+  ),
+  brush: (
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      viewBox="0 0 56 40"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{ opacity: 0.35 }}
+    >
+      <path d="M-2,10 Q14,5 28,11 Q42,17 58,9"  stroke="white" strokeWidth="4" fill="none" strokeLinecap="round"/>
+      <path d="M-2,22 Q14,17 28,23 Q42,29 58,21" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
+      <path d="M-2,34 Q14,29 28,35 Q42,41 58,33" stroke="white" strokeWidth="5" fill="none" strokeLinecap="round"/>
+    </svg>
+  ),
+  circuit: (
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      viewBox="0 0 56 40"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{ opacity: 0.35 }}
+    >
+      <line x1="0"  y1="14" x2="20" y2="14" stroke="white" strokeWidth="1"/>
+      <line x1="20" y1="14" x2="20" y2="26" stroke="white" strokeWidth="1"/>
+      <line x1="20" y1="26" x2="40" y2="26" stroke="white" strokeWidth="1"/>
+      <line x1="40" y1="26" x2="40" y2="14" stroke="white" strokeWidth="1"/>
+      <line x1="40" y1="14" x2="56" y2="14" stroke="white" strokeWidth="1"/>
+      <circle cx="20" cy="14" r="2" fill="white"/>
+      <circle cx="40" cy="14" r="2" fill="white"/>
+      <circle cx="20" cy="26" r="2" fill="white"/>
+      <circle cx="40" cy="26" r="2" fill="white"/>
+    </svg>
+  ),
+};
+
 export default function CardForm({ initial, onSubmit, onCancel }) {
   const [name,           setName]           = useState(initial?.name           || '');
   const [type,           setType]           = useState(initial?.type           || 'debit');
@@ -40,6 +114,7 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
   const [spendingLimit,  setSpendingLimit]  = useState(initial?.spendingLimit  ?? '');
   const [initialBalance, setInitialBalance] = useState(initial?.initialBalance ?? 0);
   const [notes,          setNotes]          = useState(initial?.notes          || '');
+  const [pattern,        setPattern]        = useState(initial?.pattern        ?? 'none');
   const [errors,         setErrors]         = useState({});
 
   function submit(e) {
@@ -61,6 +136,7 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
       bankName:       bankName.trim() || undefined,
       color,
       icon,
+      pattern,
       spendingLimit:  spendingLimit !== '' ? Number(spendingLimit) : undefined,
       initialBalance: bal,
       notes:          notes.trim() || undefined,
@@ -145,6 +221,42 @@ export default function CardForm({ initial, onSubmit, onCancel }) {
               </div>
             </button>
           ))}
+        </div>
+      </div>
+
+      <div>
+        <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Card Pattern</span>
+        <div className="flex flex-wrap gap-2">
+          {PATTERNS_CONFIG.map(({ key, label }) => {
+            const gradient =
+              THEMES_CONFIG.find(t => t.key === color)?.gradient ||
+              'linear-gradient(135deg, #1e3a8a, #60a5fa)';
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setPattern(key)}
+                className={`relative w-14 h-10 rounded-xl overflow-hidden transition-all duration-200 ${
+                  pattern === key
+                    ? 'ring-2 ring-brand-600 ring-offset-2 scale-105 shadow-lg'
+                    : 'opacity-75 hover:opacity-100 hover:scale-[1.03]'
+                }`}
+                style={{ background: gradient }}
+                title={label}
+              >
+                {SWATCH_OVERLAYS[key]}
+                <div
+                  className="absolute bottom-0 inset-x-0 text-[8px] font-semibold text-center pb-0.5 pt-1.5 pointer-events-none"
+                  style={{
+                    background: 'linear-gradient(to top, rgba(0,0,0,0.55), transparent)',
+                    color: 'white',
+                  }}
+                >
+                  {label}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
