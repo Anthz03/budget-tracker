@@ -8,8 +8,14 @@ const authRoutes = require('./routes/auth.routes');
 
 const app = express();
 
-// Allow the Vite dev frontend (and anything else, for now) to call this API.
-app.use(cors());
+// CORS: in production, set CORS_ORIGIN to your frontend URL
+// (e.g. "https://budget-tracker.vercel.app"). Comma-separate multiple origins.
+// Default is "*" so local dev keeps working out of the box.
+const corsOriginEnv = process.env.CORS_ORIGIN || '*';
+const corsOrigin = corsOriginEnv === '*'
+  ? '*'
+  : corsOriginEnv.split(',').map((o) => o.trim());
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
 // Lightweight healthcheck so you can confirm the server is up.

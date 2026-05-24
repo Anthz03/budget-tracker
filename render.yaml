@@ -1,0 +1,25 @@
+# Render Blueprint for the Budget Tracker backend.
+# Apply via: Render dashboard → New + → Blueprint → pick this repo.
+#
+# Notes:
+# - `rootDir: backend` means Render runs npm commands from /backend (not the repo root).
+# - SQLite on Render free tier is NOT persistent — see DEPLOYMENT.md for options.
+# - Set JWT_SECRET and CORS_ORIGIN manually in the Render dashboard after the
+#   service is created (or use `sync: false` like below to be prompted).
+
+services:
+  - type: web
+    name: budget-tracker-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: file:./prisma/dev.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
