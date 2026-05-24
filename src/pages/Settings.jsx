@@ -5,6 +5,7 @@ import GlassCard from '../components/ui/GlassCard';
 import Button from '../components/ui/Button';
 import Toggle from '../components/ui/Toggle';
 import Modal from '../components/ui/Modal';
+import AccountPanel from '../components/auth/AccountPanel';
 import { useBudget } from '../context/BudgetContext';
 import { useTheme } from '../hooks/useTheme';
 import { seedState } from '../lib/seed';
@@ -56,6 +57,8 @@ export default function Settings() {
     <>
       <Topbar rightSlot={<h1 className="text-lg font-semibold">Settings</h1>} />
       <div className="px-4 md:px-6 pb-8 space-y-4 max-w-2xl">
+        <AccountPanel />
+
         <GlassCard>
           <h3 className="font-semibold mb-3">Appearance</h3>
           <div className="flex items-center justify-between">

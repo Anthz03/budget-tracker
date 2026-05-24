@@ -28,3 +28,11 @@ _(none)_
 - [x] Dashboard KPIs and charts (donut, bars, trend) — 2026-05-14
 - [x] Settings: JSON export / import / reset — 2026-05-14
 - [x] Mobile-responsive layout — 2026-05-14
+- [x] Simple REST API Backend (Node + Express + Prisma + SQLite) — 2026-05-24
+- [x] JWT Authentication — 2026-05-24
+- [x] User Registration (`POST /api/auth/register`) — 2026-05-24
+- [x] User Login (`POST /api/auth/login`) — 2026-05-24
+- [x] Protected Route `/me` (`GET /api/auth/me`) — 2026-05-24
+- [x] Settings page wired to auth backend (login / register / logout / session rehydrate) — 2026-05-24
+- [x] Dedicated `/login` and `/register` pages with full route protection (app gates behind auth) — 2026-05-24
+- [x] Per-user budget data isolation (localStorage namespaced by user id, provider remounts on user change) — 2026-05-24

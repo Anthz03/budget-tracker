@@ -1,30 +1,55 @@
 import { seedState } from './seed';
 
-const KEY = 'budgetTracker:v1';
+// Per-user data is namespaced like `budgetTracker:v1:user-7`.
+// The legacy key (no userId, from before auth existed) is migrated to the
+// first user who has no data of their own — so existing local data isn't lost.
+const LEGACY_KEY = 'budgetTracker:v1';
+const KEY_PREFIX = 'budgetTracker:v1:user-';
 const CURRENT_VERSION = 1;
 
-export function loadState() {
+function keyForUser(userId) {
+  return `${KEY_PREFIX}${userId}`;
+}
+
+export function loadState(userId) {
+  // Guard: without a user we have nothing to load — return fresh seed state.
+  if (userId == null) return seedState();
+
   try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return seedState();
-    const parsed = JSON.parse(raw);
-    return migrate(parsed);
+    const userKey = keyForUser(userId);
+    const raw = localStorage.getItem(userKey);
+    if (raw) return migrate(JSON.parse(raw));
+
+    // First time this user is loading on this browser — try to inherit the
+    // pre-auth legacy data exactly once, then delete the legacy key so other
+    // users on the same browser start fresh.
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy) {
+      const state = migrate(JSON.parse(legacy));
+      localStorage.removeItem(LEGACY_KEY);
+      localStorage.setItem(userKey, JSON.stringify(state));
+      return state;
+    }
+
+    return seedState();
   } catch (err) {
     console.error('Failed to load state, reseeding:', err);
     return seedState();
   }
 }
 
-export function saveState(state) {
+export function saveState(userId, state) {
+  if (userId == null) return; // never persist anonymous state
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(keyForUser(userId), JSON.stringify(state));
   } catch (err) {
     console.error('Failed to save state:', err);
   }
 }
 
-export function clearState() {
-  localStorage.removeItem(KEY);
+export function clearState(userId) {
+  if (userId == null) return;
+  localStorage.removeItem(keyForUser(userId));
 }
 
 function migrate(state) {
