@@ -20,6 +20,12 @@ export const initialActions = {
   RECURRING_MARK_PAID: 'RECURRING_MARK_PAID',
   SETTINGS_UPDATE: 'SETTINGS_UPDATE',
   STATE_REPLACE: 'STATE_REPLACE',
+  ACCOUNT_ADD: 'ACCOUNT_ADD',
+  ACCOUNT_UPDATE: 'ACCOUNT_UPDATE',
+  ACCOUNT_DELETE: 'ACCOUNT_DELETE',
+  TRANSFER_ADD: 'TRANSFER_ADD',
+  TRANSFER_UPDATE: 'TRANSFER_UPDATE',
+  TRANSFER_DELETE: 'TRANSFER_DELETE',
 };
 
 function advanceDate(iso, frequency) {
@@ -136,6 +142,34 @@ export function reducer(state, action) {
       );
       return { ...state, recurring, transactions: [tx, ...state.transactions] };
     }
+
+    case 'ACCOUNT_ADD':
+      return { ...state, accounts: [...(state.accounts || []), { ...action.payload, id: action.payload.id || uid() }] };
+
+    case 'ACCOUNT_UPDATE':
+      return {
+        ...state,
+        accounts: (state.accounts || []).map(a =>
+          a.id === action.payload.id ? { ...a, ...action.payload.patch } : a
+        ),
+      };
+
+    case 'ACCOUNT_DELETE':
+      return { ...state, accounts: (state.accounts || []).filter(a => a.id !== action.payload.id) };
+
+    case 'TRANSFER_ADD':
+      return { ...state, transactions: [{ ...action.payload, id: action.payload.id || uid() }, ...state.transactions] };
+
+    case 'TRANSFER_UPDATE':
+      return {
+        ...state,
+        transactions: state.transactions.map(t =>
+          t.id === action.payload.id ? { ...t, ...action.payload.patch } : t
+        ),
+      };
+
+    case 'TRANSFER_DELETE':
+      return { ...state, transactions: state.transactions.filter(t => t.id !== action.payload.id) };
 
     case 'SETTINGS_UPDATE':
       return { ...state, settings: { ...state.settings, ...action.payload.patch } };

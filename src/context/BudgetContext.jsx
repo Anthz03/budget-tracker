@@ -5,9 +5,13 @@ import { usePersistedState } from '../hooks/useLocalStorage';
 
 const BudgetCtx = createContext(null);
 
-export function BudgetProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, loadState);
-  usePersistedState(state);
+// `userId` scopes both the initial load and the persistence write.
+// The wrapping <UserDataShell /> in routes ensures the provider is remounted
+// (via React `key`) whenever the logged-in user changes, so state is never
+// shared between accounts.
+export function BudgetProvider({ userId, children }) {
+  const [state, dispatch] = useReducer(reducer, userId, loadState);
+  usePersistedState(state, userId);
   return (
     <BudgetCtx.Provider value={{ state, dispatch }}>
       {children}
