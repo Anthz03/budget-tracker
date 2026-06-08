@@ -1,12 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, Wallet, Target, Repeat } from 'lucide-react';
+import { LayoutDashboard, ArrowLeftRight, Wallet, Target, CreditCard } from 'lucide-react';
 
 const tabs = [
-  { to: '/',             label: 'Home',     icon: LayoutDashboard },
-  { to: '/transactions', label: 'Txns',     icon: ArrowLeftRight },
-  { to: '/budgets',      label: 'Budgets',  icon: Wallet },
-  { to: '/goals',        label: 'Goals',    icon: Target },
-  { to: '/recurring',    label: 'Recur',    icon: Repeat },
+  { to: '/',             label: 'Home',    icon: LayoutDashboard },
+  { to: '/transactions', label: 'Txns',   icon: ArrowLeftRight },
+  { to: '/budgets',      label: 'Budgets', icon: Wallet },
+  { to: '/cards',        label: 'Cards',  icon: CreditCard },
+  { to: '/goals',        label: 'Goals',  icon: Target },
 ];
 
 export default function BottomTabs() {

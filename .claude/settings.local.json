@@ -9,7 +9,23 @@
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(npx tailwindcss *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(powershell *)",
+      "Bash(npm list *)",
+      "Skill(superpowers:brainstorming)",
+      "Skill(superpowers:writing-plans)",
+      "Skill(superpowers:subagent-driven-development)",
+      "Bash(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\honey\\\\OneDrive\\\\Desktop\\\\Buget-Tracker\\\\src\\\\components\\\\cards\")",
+      "Bash(Out-Null)",
+      "Bash(Get-Item \"C:\\\\Users\\\\honey\\\\OneDrive\\\\Desktop\\\\Buget-Tracker\\\\src\\\\components\\\\cards\")",
+      "PowerShell(New-Item *)",
+      "Bash(Get-ChildItem -Path \"src\\\\components\\\\cards\" -ErrorAction SilentlyContinue)",
+      "Bash(Select-Object Name)",
+      "Bash(Get-ChildItem -Path \"src\\\\components\" -Directory)",
+      "Skill(superpowers:finishing-a-development-branch)",
+      "Bash(npx eslint *)"
     ]
   }
 }

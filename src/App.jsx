@@ -6,6 +6,7 @@ import Budgets from './pages/Budgets';
 import Goals from './pages/Goals';
 import Recurring from './pages/Recurring';
 import Settings from './pages/Settings';
+import Cards from './pages/Cards';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/budgets" element={<Budgets />} />
         <Route path="/goals" element={<Goals />} />
         <Route path="/recurring" element={<Recurring />} />
+        <Route path="/cards" element={<Cards />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
     </Routes>
